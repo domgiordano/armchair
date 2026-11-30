@@ -27,12 +27,6 @@ data "aws_iam_policy_document" "email_events" {
     actions   = ["dynamodb:PutItem"]
     resources = [aws_dynamodb_table.email.arn]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "email_events" {
@@ -172,12 +166,6 @@ data "aws_iam_policy_document" "cron_email" {
     sid       = "SentLog"
     actions   = ["dynamodb:Query", "dynamodb:PutItem", "dynamodb:UpdateItem"]
     resources = [aws_dynamodb_table.email.arn]
-  }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
   }
 }
 

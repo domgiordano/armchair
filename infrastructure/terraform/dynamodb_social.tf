@@ -19,8 +19,7 @@ resource "aws_dynamodb_table" "social" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.app.arn
+    enabled = false
   }
 
   # Only notifications carry expiresAt; they go 90 days after they are written.

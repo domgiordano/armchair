@@ -61,12 +61,6 @@ data "aws_iam_policy_document" "poll_wiki" {
     actions   = ["s3:PutObject"]
     resources = ["arn:aws:s3:::${var.domain_name}/headshots/auto/*"]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "poll_wiki" {
