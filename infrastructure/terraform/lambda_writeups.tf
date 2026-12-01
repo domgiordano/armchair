@@ -68,12 +68,6 @@ data "aws_iam_policy_document" "writeups" {
     actions   = ["ssm:GetParameter"]
     resources = [aws_ssm_parameter.anthropic_api_key.arn]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "writeups" {

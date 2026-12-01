@@ -48,12 +48,6 @@ data "aws_iam_policy_document" "discover_traitors" {
     actions   = ["dynamodb:Query", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem"]
     resources = [aws_dynamodb_table.board.arn]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "discover_traitors" {

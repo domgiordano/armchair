@@ -18,8 +18,7 @@ resource "aws_dynamodb_table" "email" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.app.arn
+    enabled = false
   }
 
   # Sent-log and run rows expire; suppressions carry no expiresAt and stay.

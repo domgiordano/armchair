@@ -26,12 +26,6 @@ data "aws_iam_policy_document" "rollup_events" {
     actions   = ["dynamodb:Query", "dynamodb:PutItem"]
     resources = [aws_dynamodb_table.events.arn]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "rollup_events" {

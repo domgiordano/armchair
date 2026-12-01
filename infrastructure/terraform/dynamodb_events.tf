@@ -30,8 +30,7 @@ resource "aws_dynamodb_table" "events" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.app.arn
+    enabled = false
   }
 
   # Events go 400 days after they happen, RATE rows after five minutes. Rollups

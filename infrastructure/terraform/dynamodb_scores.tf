@@ -18,8 +18,7 @@ resource "aws_dynamodb_table" "performances" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.app.arn
+    enabled = false
   }
 
   point_in_time_recovery { enabled = true }
@@ -42,8 +41,7 @@ resource "aws_dynamodb_table" "scores" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.app.arn
+    enabled = false
   }
 
   point_in_time_recovery { enabled = true }
